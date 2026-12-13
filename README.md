@@ -1,5 +1,10 @@
 # Webin AI Ignore & Env Leak Guard
 
+> **Try Instantly in Your Browser (100% Local, Zero Uploads):** [Webin AI Config Security & `.cursorignore` Scanner](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html#ignore) — paste your `.gitignore` / `.cursorignore` / `.env` sample to detect leaks and generate hardened ignore files with zero network calls.
+>
+> **Complete 3-in-1 AI Security Suite ($49 Lifetime — Save $38 / 44% Off):** Unlock Pro across **MCP Guard + AgentRules Guard + AI Ignore Guard** with a single checkout: [Get the 3-in-1 Lifetime Bundle on Polar.sh](https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp)
+
+
 **100% offline, zero-telemetry AI IDE privacy & secret leak guard for VS Code, Cursor, Windsurf, Claude Code & GitHub Copilot.**
 
 Stop AI coding agents from silently indexing `.env`, private keys, cloud service accounts, and local databases — and catch hardcoded live API keys in `.env.example`, `docker-compose.yml`, `wrangler.toml`, and GitHub Actions before they ever leave your laptop.
