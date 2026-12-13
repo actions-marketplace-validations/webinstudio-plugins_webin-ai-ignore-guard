@@ -1,0 +1,210 @@
+{
+  "name": "webin-ai-ignore-guard",
+  "displayName": "Webin AI Ignore & Env Leak Guard",
+  "description": "100% offline AI IDE privacy & secret leak guard for Cursor, Claude Code, Windsurf & Copilot. Audits .cursorignore/.claudeignore/.aiignore/.gitignore gaps, catches 25+ hardcoded secrets in templates/CI, removes AI indexing bloat & checks .env drift.",
+  "version": "1.0.0",
+  "publisher": "webin-studio",
+  "license": "MIT",
+  "author": {
+    "name": "Webin Studio",
+    "email": "support@webinstudio.co.kr",
+    "url": "https://webinstudio-plugins.github.io/webin-studio-products/#ai-ignore-guard"
+  },
+  "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/#ai-ignore-guard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webinstudio-plugins/webin-studio-products"
+  },
+  "bugs": {
+    "url": "https://webinstudio-plugins.github.io/webin-studio-products/#ai-ignore-guard",
+    "email": "support@webinstudio.co.kr"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0B1120",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "webin-ai-ignore-guard": "./bin/webin-ai-ignore-guard.mjs"
+  },
+  "categories": [
+    "Linters",
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "cursorignore",
+    "claudeignore",
+    "aiignore",
+    "windsurfignore",
+    "copilotignore",
+    "env leak",
+    "secret scanner",
+    "ai security",
+    "cursor",
+    "claude code",
+    "windsurf",
+    "copilot",
+    "sarif",
+    "dotenv",
+    "privacy"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:**/.env*",
+    "workspaceContains:**/.cursorignore",
+    "workspaceContains:**/.claudeignore",
+    "workspaceContains:**/.aiignore",
+    "workspaceContains:**/.windsurfignore",
+    "workspaceContains:**/.copilotignore",
+    "workspaceContains:**/.gitignore"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "webinAiIgnoreGuard",
+          "title": "AI Ignore Guard",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "webinAiIgnoreGuard": [
+        {
+          "id": "webinAiIgnoreGuardView",
+          "name": "AI Leak & Ignore Audit"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "webinAiIgnoreGuard.auditWorkspace",
+        "title": "Webin AI Ignore Guard: Audit Workspace Now",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "webinAiIgnoreGuard.hardenIgnores",
+        "title": "Webin AI Ignore Guard: Generate / Harden .cursorignore & .claudeignore",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "webinAiIgnoreGuard.syncTeamPolicy",
+        "title": "Webin AI Ignore Guard: Sync Team AI Ignore Policy (Pro)",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "webinAiIgnoreGuard.redactSecret",
+        "title": "Webin AI Ignore Guard: Redact Leaked Secret to Placeholder",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "webinAiIgnoreGuard.openDashboard",
+        "title": "Webin AI Ignore Guard: Open Leak & Ignore Audit Dashboard",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "webinAiIgnoreGuard.exportReport",
+        "title": "Webin AI Ignore Guard: Export SARIF 2.1.0 / Markdown Audit Report",
+        "icon": "$(export)"
+      },
+      {
+        "command": "webinAiIgnoreGuard.activateLicense",
+        "title": "Webin AI Ignore Guard: Activate Pro License",
+        "icon": "$(key)"
+      },
+      {
+        "command": "webinAiIgnoreGuard.upgradeToPro",
+        "title": "Webin AI Ignore Guard: Unlock Lifetime Pro ($29)",
+        "icon": "$(rocket)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "webinAiIgnoreGuard.auditWorkspace",
+          "when": "view == webinAiIgnoreGuardView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "webinAiIgnoreGuard.hardenIgnores",
+          "when": "view == webinAiIgnoreGuardView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "webinAiIgnoreGuard.openDashboard",
+          "when": "view == webinAiIgnoreGuardView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "webinAiIgnoreGuard.exportReport",
+          "when": "view == webinAiIgnoreGuardView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "webinAiIgnoreGuard.activateLicense",
+          "when": "view == webinAiIgnoreGuardView",
+          "group": "navigation@5"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Webin AI Ignore & Env Leak Guard",
+      "properties": {
+        "webinAiIgnoreGuard.enforcedIgnoreFiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              ".cursorignore",
+              ".claudeignore",
+              ".aiignore",
+              ".copilotignore",
+              ".windsurfignore"
+            ]
+          },
+          "default": [
+            ".cursorignore",
+            ".claudeignore"
+          ],
+          "description": "AI ignore files required to protect sensitive files. Any additional existing AI ignore files in the workspace are also audited automatically."
+        },
+        "webinAiIgnoreGuard.noiseMinBytes": {
+          "type": "number",
+          "default": 1024,
+          "minimum": 0,
+          "description": "Minimum size in bytes before flagging an unignored build/data directory or heavy file as AI indexing bloat (AIG-003). Default: 1024 bytes (1 KB)."
+        },
+        "webinAiIgnoreGuard.checkEnvDrift": {
+          "type": "boolean",
+          "default": true,
+          "description": "Compare key names in .env against .env.example (AIG-005) without ever reading or exposing .env values."
+        },
+        "webinAiIgnoreGuard.checkoutUrl": {
+          "type": "string",
+          "default": "https://buy.polar.sh/polar_cl_0g9MlWAQZ5mzpJSMwdy9Q5JqF067i3Ljxpiqy2CxeBy",
+          "description": "Polar.sh checkout URL for unlocking Webin AI Ignore & Env Leak Guard Lifetime Pro ($29 one-time)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "test": "npm run typecheck && npm run build && node tests/verify_all.mjs",
+    "vscode:prepublish": "npm run typecheck && npm run build",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

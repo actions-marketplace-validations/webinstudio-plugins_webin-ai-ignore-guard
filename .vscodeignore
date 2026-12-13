@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+.test-dist/**
+src/**
+tests/**
+scripts/**
+.gitignore
+tsconfig.json
+**/*.ts
+*.vsix
+node_modules/**
+!dist/extension.js
+!dist/cli-core.mjs
+!bin/webin-ai-ignore-guard.mjs
+!skills/ai-ignore-audit/SKILL.md
+media/icon.svg
