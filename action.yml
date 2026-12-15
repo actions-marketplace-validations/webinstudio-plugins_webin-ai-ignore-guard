@@ -1,6 +1,6 @@
 name: 'Webin AI Ignore & Env Leak Guard'
 author: 'Webin Studio'
-description: '100% offline zero-dependency AI IDE secret leak & ignore file auditor (.cursorignore, .claudeignore, .aiignore, .windsurfignore, .copilotignore, .gitignore), 25+ secret detector & SARIF 2.1.0 CI gate.'
+description: 'Offline zero-dep AI IDE secret leak & ignore file auditor for .cursorignore, .claudeignore & .env in CI/CD.'
 
 branding:
   icon: 'shield'
